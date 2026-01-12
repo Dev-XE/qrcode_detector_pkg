@@ -1,0 +1,32 @@
+INSTRUCTIONS TO RUN THE ARUCO NODE:
+Note: Usage of "$" states that you need to run these commands in terminal 
+
+
+Step 1: Create a ROS 2 workspace (if you don't have one).
+   $ mkdir -p ~/ros2_ws/src
+   $ cd ~/ros2_ws/src
+
+Step 2: Extract the code.
+   - Place the .zip file inside '~/ros2_ws/src'
+   - Right-click and "Extract Here".
+   - Verify that you see a folder named after the package here.
+
+Step 3: Install dependencies (OpenCV, Numpy, etc.).
+   $ cd ~/ros2_ws
+   $ sudo apt update
+   $ rosdep install --from-paths src -y --ignore-src
+
+Step 4: Build the package.
+   (Replace <package_name> with the folder name you extracted)
+   $ colcon build --packages-select task3_pkg
+
+Step 5: Setup the environment.
+   $ source install/setup.bash
+
+Step 6: Run the Node.
+   $ ros2 run task3_pkg task3_pkg
+
+
+
+To detect the exact video stream (cv capture)
+   $ v4l2-ctl --list-devices
